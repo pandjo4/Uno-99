@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b19">
+<meta name="description" content="UNO 99 — play against AI or challenge friends online.">
+<title>UNO 99 — Last One Standing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar"><a class="logo" href="#" id="logo-home"><span class="logo-mark">99</span><span>UNO <b>99</b></span></a><div class="top-actions"><span class="online-dot"></span><span id="connection-label">Ready to play</span></div></header>
+<main>
+<section id="screen-home" class="screen active">
+  <div class="hero"><div class="eyebrow"><span></span> THE LAST ONE STANDING</div><h1>ONE MORE CARD.<br><em>ONE STEP CLOSER.</em></h1><p>Push the score, outsmart your opponents, and don't be the one who hits 100.</p></div>
+  <div class="home-grid">
+    <section class="panel online-panel">
+      <div class="panel-kicker">PLAY WITH FRIENDS</div><h2>Make it a showdown.</h2><p>Create a private room or jump into one with an invite code.</p>
+      <button class="btn btn-primary full" id="create-room">＋ Create a room</button>
+      <div class="join-row"><input id="room-code" maxlength="6" placeholder="ROOM CODE" autocomplete="off"><button class="btn btn-light" id="join-room">Join</button></div>
+      <div class="hint">Share the invite link with 2–8 players.</div>
+    </section>
+    <section class="panel practice-panel">
+      <div class="panel-kicker">SOLO PRACTICE</div><h2>Train your instincts.</h2><p>Take on a bot and learn when to push your luck.</p>
+      <label class="field-label" for="difficulty">BOT DIFFICULTY</label>
+      <select id="difficulty"><option value="easy">Easy — forgiving</option><option value="medium" selected>Medium — tactical</option><option value="hard">Hard — calculated</option><option value="ultra">Ultra Hard — ruthless</option></select>
+      <button class="btn btn-secondary full" id="start-practice">Play against bot <span>→</span></button>
+      <div class="practice-stats"><div><b id="wins">0</b><small>WINS</small></div><div><b id="losses">0</b><small>LOSSES</small></div><div><b id="streak">0</b><small>STREAK</small></div></div>
+    </section>
+  </div>
+  <div class="home-foot"><span>4 identical cards in your hand = instant victory</span><button class="text-button" id="show-rules">How to play ↗</button></div>
+</section>
+
+<section id="screen-lobby" class="screen">
+  <div class="lobby-head"><button class="text-button" id="leave-lobby">← Leave room</button><span class="live-pill"><i></i> ROOM LOBBY</span></div>
+  <div class="lobby-card panel">
+    <div class="panel-kicker">YOUR PRIVATE TABLE</div><h1 id="lobby-room-title">Room <em>------</em></h1>
+    <div class="invite-box"><div><small>INVITE FRIENDS WITH THIS CODE</small><b id="lobby-code">------</b></div><button class="btn btn-light" id="copy-invite">Copy invite link</button></div>
+    <div class="players-head"><h3>Players <span id="player-count">0/8</span></h3><span id="host-label">HOST ROOM</span></div>
+    <div id="lobby-players" class="player-list"></div>
+    <div id="lobby-admin" class="admin-settings">
+      <div><b>Room controls</b><small>Only the host can start and reset the scoreboard.</small></div>
+      <div class="lobby-admin-actions"><button class="btn btn-light" id="lobby-reset-scores">Reset scoreboard</button><button class="btn btn-primary" id="start-round">Start game</button></div>
+    </div>
+    <p id="lobby-message" class="subtle">Waiting for players to join…</p>
+  </div>
+</section>
+
+<section id="screen-game" class="screen game-screen">
+  <div class="game-header"><button class="text-button" id="game-back">← Exit</button><div class="game-room" id="game-room-label">PRACTICE MATCH</div><div class="round-tag" id="round-tag">ROUND 1</div></div>
+  <div class="game-layout">
+    <aside class="side-panel panel"><div class="side-title">STANDINGS <span id="standings-count"></span></div><div id="standings" class="standings"></div><div class="side-divider"></div><div class="side-title">ROUND STATUS</div><div id="round-status" class="round-status">Waiting for first move</div><div id="admin-game-controls" class="admin-game-controls hidden"><button class="btn btn-light full" id="reset-scores">Reset all scores</button><button class="btn btn-secondary full" id="new-round">Next round</button></div></aside>
+    <section class="table-area">
+      <div class="opponents" id="opponents"></div>
+      <div class="table-center">
+        <div class="turn-pill" id="turn-pill">YOUR TURN</div>
+        <div class="score-ring" id="score-ring"><small>TABLE SCORE</small><strong id="score">0</strong><span>STAY UNDER 100</span></div>
+        <div class="pile-row"><div class="pile"><div class="pile-back"><span>99</span></div><small>DRAW PILE <b id="deck-count">0</b></small></div><div class="pile"><div class="discard-top" id="discard-top"><span>—</span></div><small>LAST PLAYED</small></div></div>
+        <div class="game-message" id="game-message" aria-live="polite">Your move. Choose a card.</div>
+      </div>
+      <div class="my-area"><div class="my-label"><div><b id="my-name">YOU</b><span id="my-hand-count">4 CARDS</span></div><span id="action-label">YOUR HAND</span></div><div id="my-hand" class="hand"></div><button id="instant-win" class="instant-win hidden">✦ FOUR OF A KIND — INSTANT WIN ✦</button></div>
+    </section>
+  </div>
+</section>
+
+<section id="screen-rules" class="screen"><div class="panel rules-panel"><button class="text-button" id="rules-back">← Back</button><div class="panel-kicker">QUICK GUIDE</div><h1>How to play <em>UNO 99</em></h1><p class="rules-intro">The score is shared by everyone at the table. On your turn, play one card and apply its effect. If your play takes the score above 99, you're eliminated.</p><div class="rules-grid">
+<div class="rule-card"><span class="rule-icon yellow">0–10</span><div><b>Number</b><p>Add the number to the shared score.</p></div></div>
+<div class="rule-card"><span class="rule-icon blue">−10</span><div><b>Minus Ten</b><p>Subtract 10. The score cannot go below zero.</p></div></div>
+<div class="rule-card"><span class="rule-icon green">↻</span><div><b>Play Again</b><p>Play another card immediately.</p></div></div>
+<div class="rule-card"><span class="rule-icon red">2×</span><div><b>Force Two</b><p>The next player must play two cards in their turn.</p></div></div>
+<div class="rule-card"><span class="rule-icon black">99</span><div><b>Black 99</b><p>Set the shared score to 99.</p></div></div>
+<div class="rule-card"><span class="rule-icon gold">4×</span><div><b>Four of a Kind</b><p>Hold any four identical cards in your hand to win instantly.</p></div></div></div><p class="rules-note">When a player is eliminated, every player still in the round earns 1 point. The last player standing earns an additional 2-point winner bonus. Scores carry between rounds in a room.</p></div></section>
+</main>
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-icon" id="modal-icon">✦</div><h2 id="modal-title">Round over</h2><p id="modal-copy"></p><div id="modal-actions" class="modal-actions"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="/socket.io/socket.io.js"></script><script src="script.js"></script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "uno-99-multiplayer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UNO 99 browser game with AI practice and real-time multiplayer rooms",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.21.2", "socket.io": "^4.8.1" }
+}
