@@ -30,6 +30,17 @@ Do not deploy this as a static site: multiplayer requires the Node server and So
 - The last player standing receives an additional 2-point winner bonus.
 - Four identical cards in a player's hand trigger an instant win.
 
+## Background music
+
+Put your audio files (`.mp3`, `.ogg`, `.m4a`, `.wav`...) into the **`music/`** folder (see `music/README.md`).
+The game finds them automatically, no code changes needed. One file loops; several files play one after another.
+Players control music and sound effects with the ♪ button in the top bar. Sound effects are generated in the browser, so they need no files.
+
+## Rules notes
+
+- After a player is eliminated and the round continues, the table score restarts at 0 (before, it stayed at 100+ and doomed the next player). To change it, edit `BUST_RESET_SCORE` in `server.js`.
+- A player who loses connection (or refreshes the page) keeps their seat for 45 seconds and is put back into the game; meanwhile the server plays a safe card for them on their turn.
+
 ## Notes
 
 - The multiplayer game state is authoritative on the server; clients cannot choose their own score, turn, or hand.
