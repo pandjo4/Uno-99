@@ -1,6 +1,6 @@
 "use strict";
 /* ==========================================================================
-   UNO 99 — client
+   UNO 99 - client
    Sections: helpers · cards · sound & music · animation engine · effects ·
              game screen (snapshot pipeline) · practice mode · online mode · wiring
    ========================================================================== */
@@ -152,7 +152,7 @@
       const audible = (prefs.music && has && music.playing) || prefs.sfx;
       eq.classList.toggle("playing", prefs.music && has && music.playing);
       eq.classList.toggle("muted", !audible);
-      if (!has) setNow("No music yet — add audio files to the music folder (see music/README.md).");
+      if (!has) setNow("No music yet - add audio files to the music folder (see music/README.md).");
       else if (!prefs.music) setNow("Music is off.");
       else if (music.playing) setNow(`♪ ${music.tracks[music.idx].name}`);
       else setNow("Music starts after your first tap.");
@@ -500,11 +500,11 @@
     S.discardId = card.id;
   }
   function resetDiscard() {
-    $("discard-pile").innerHTML = '<span class="discard-empty">—</span>';
+    $("discard-pile").innerHTML = '<span class="discard-empty">-</span>';
     S.discardId = null;
   }
   function paintDeck(count) {
-    $("deck-count").textContent = count ?? "—";
+    $("deck-count").textContent = count ?? "-";
     const st = $("deck-stack"), layers = count > 45 ? 4 : count > 25 ? 3 : count > 10 ? 2 : 1;
     st.classList.remove("l1", "l2", "l3"); if (layers < 4) st.classList.add(`l${layers}`);
     if (count === 0) st.style.opacity = ".3"; else st.style.opacity = "";
@@ -672,8 +672,8 @@
     const prevTxt = pill.textContent;
     let txt, cls = "";
     if (g.status === "finished") { txt = "ROUND COMPLETE"; cls = "done"; }
-    else if (g.you?.eliminated) { txt = "YOU'RE OUT — WATCHING"; cls = "other"; }
-    else if (mine) { txt = g.actionsRemaining > 1 ? "YOUR TURN — PLAY 2 CARDS" : "YOUR TURN"; cls = "mine"; }
+    else if (g.you?.eliminated) { txt = "YOU'RE OUT - WATCHING"; cls = "other"; }
+    else if (mine) { txt = g.actionsRemaining > 1 ? "YOUR TURN - PLAY 2 CARDS" : "YOUR TURN"; cls = "mine"; }
     else { txt = `${(g.currentPlayerName || "OPPONENT").toUpperCase()}'S TURN`; cls = "other"; }
     pill.textContent = txt;
     if (txt !== prevTxt) { pill.className = "turn-pill"; void pill.offsetWidth; }
@@ -693,7 +693,7 @@
     }
     if (mine && S.prevCurrent !== S.meId && !silentTurn) { Sound.play("turn"); vibrate(35); }
     S.prevCurrent = g.status === "playing" ? g.currentPlayerId : null;
-    document.title = mine && document.hidden ? "● Your turn — UNO 99" : "UNO 99 — Last One Standing";
+    document.title = mine && document.hidden ? "● Your turn - UNO 99" : "UNO 99 - Last One Standing";
     renderOpponents(g);
     renderStandings(g);
   }
@@ -1043,7 +1043,7 @@
     S.socket = socket;
     setConn("Connecting…", false);
     clearTimeout(wakeTimer);
-    wakeTimer = setTimeout(() => { if (!socket.connected) { setConn("Waking the server…", false); notify("Waking up the server — free hosting can take up to a minute."); } }, 5000);
+    wakeTimer = setTimeout(() => { if (!socket.connected) { setConn("Waking the server…", false); notify("Waking up the server, free hosting can take up to a minute."); } }, 5000);
     let firstConnect = true;
     socket.on("connect", () => {
       clearTimeout(wakeTimer); setConn("Connected"); $("conn-banner").classList.add("hidden");
@@ -1051,7 +1051,7 @@
       if (!firstConnect && ses && S.room && S.meId) resumeSession(ses);
       firstConnect = false;
     });
-    socket.on("disconnect", () => { setConn("Reconnecting…", false); if (S.room) { $("conn-banner-text").textContent = "Connection lost — reconnecting…"; $("conn-banner").classList.remove("hidden"); } });
+    socket.on("disconnect", () => { setConn("Reconnecting…", false); if (S.room) { $("conn-banner-text").textContent = "Connection lost - reconnecting…"; $("conn-banner").classList.remove("hidden"); } });
     socket.on("connect_error", () => setConn("Can't reach the server", false));
     socket.on("room-update", (data) => {
       if (!S.room || data.id !== S.room.id) return;
@@ -1276,7 +1276,7 @@
       else if (S.practice?.current === 0 && matchFour(S.practice.players[0].hand)) finishPractice(S.practice.players[0], "You collected four identical cards.");
     });
     window.addEventListener("resize", () => { if (S.view === "game") layoutHand(); });
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) document.title = "UNO 99 — Last One Standing"; });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) document.title = "UNO 99 - Last One Standing"; });
   }
   function askConfirm(title, copy, okLabel, onOk) {
     modal(title, copy, [{ label: okLabel, primary: true, action: onOk }, { label: "Cancel", cancel: true }], "?");
@@ -1285,7 +1285,7 @@
   window.addEventListener("load", () => {
     buildBackground(); buildHeroFan(); bindTilt(); bindUi(); paintStats(); Sound.init();
     const code = new URLSearchParams(location.search).get("room");
-    if (code) { $("room-code").value = code.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); $("player-name").focus({ preventScroll: true }); notify("Invite code added — enter your name and press Join."); }
+    if (code) { $("room-code").value = code.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); $("player-name").focus({ preventScroll: true }); notify("Invite code added - enter your name and press Join."); }
     // Came back after a refresh or a dropped connection? Try to take the seat back.
     const ses = session.get();
     if (ses && ses.roomId && ses.token) {
@@ -1293,7 +1293,7 @@
       emitAck("resume", { roomId: ses.roomId, token: ses.token }, 70000).then((res) => {
         if (res.error) { dropRoom(res.error === "ROOM_GONE" ? "" : res.error); return; }
         S.token = ses.token; enterRoom(res, { resumed: true });
-        notify("Welcome back — you're in your room again.");
+        notify("Welcome back - you're in your room again.");
       });
     }
   });
